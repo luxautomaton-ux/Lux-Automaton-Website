@@ -60,12 +60,12 @@ export default function VisibilityLanding() {
           <div className="lav-dashboard-preview" aria-label="Lux AI Visibility dashboard preview">
             <div className="lav-preview-top">
               <div><span className="lav-mark">A</span> LUX AI VISIBILITY</div>
-              <span className="lav-live-pill">FREE PREVIEW</span>
+              <span className="lav-live-pill">ILLUSTRATIVE PREVIEW</span>
             </div>
             <div className="lav-preview-body">
               <div className="lav-preview-score">
                 <div className="lav-ring"><strong>78</strong><small>OUT OF 100</small></div>
-                <div><b>Strong momentum</b><p>Clear machine-readable signals with room to grow.</p></div>
+                <div><b>Sample score</b><p>Illustrative data, not a measured AI-search ranking.</p></div>
               </div>
               <div className="lav-chart">
                 {[28,37,34,46,52,57,54,63,62,69,74,86].map((h, i) => <i key={i} style={{height: `${h}%`}} />)}
@@ -137,6 +137,44 @@ export default function VisibilityLanding() {
             <article><Radar size={24}/><strong>Score</strong><p>Turn business signals into a repeatable visibility baseline.</p></article>
             <article><Bot size={24}/><strong>Recommend</strong><p>Let LANA translate findings into prioritized business actions.</p></article>
             <article><FileCheck2 size={24}/><strong>Verify</strong><p>Re-run the checklist after changes and keep the proof with Lux Verify.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section className="lav-section" aria-labelledby="visibility-faq">
+        <div className="lav-wrap">
+          <div className="lav-heading-row">
+            <div>
+              <p className="lav-kicker">BUYER QUESTIONS</p>
+              <h2 id="visibility-faq">AI visibility, <span>explained.</span></h2>
+            </div>
+            <p>Understand what the audit measures before deciding what to improve.</p>
+          </div>
+          <div className="lav-feature-grid">
+            <article className="lav-feature">
+              <h3>What is answer engine optimization (AEO)?</h3>
+              <p>AEO is the practice of making accurate, useful business information easy for search and answer systems to discover, interpret and cite. It builds on accessible pages, clear answers and credible evidence.</p>
+            </article>
+            <article className="lav-feature">
+              <h3>What does the free Lux AI Visibility preview measure?</h3>
+              <p>The preview uses your supplied business details to estimate profile completeness and answer-readiness. Sample scores, competitor placeholders and trend graphics are illustrative, not observed search results.</p>
+            </article>
+            <article className="lav-feature">
+              <h3>Does the preview track ChatGPT, Gemini or Perplexity mentions?</h3>
+              <p>No. Measuring actual recommendations requires collecting answers and citations for defined questions, engines and markets. The free preview does not measure those answers or predict customer revenue.</p>
+            </article>
+            <article className="lav-feature">
+              <h3>What should a business improve first?</h3>
+              <p>Check that public pages are accessible, business details are accurate, and service pages answer real customer questions. Document changes and review evidence before investing in more content.</p>
+            </article>
+            <article className="lav-feature">
+              <h3>Does adding structured data guarantee AI recommendations?</h3>
+              <p>No. Accurate structured data can clarify page information, but no special markup guarantees inclusion or citations in AI answers. Content quality and eligibility still matter.</p>
+            </article>
+            <article className="lav-feature">
+              <h3>What does Lux AI Visibility cost?</h3>
+              <p>The current free preview does not require a paid data subscription. Live answer measurement is not included in the preview. Confirm the scope and cost of any additional service before enabling it.</p>
+            </article>
           </div>
         </div>
       </section>

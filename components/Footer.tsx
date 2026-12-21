@@ -69,7 +69,7 @@ export default function Footer() {
       <div className="lux26-footer-bottom lux26-site-width">
         <span>© {new Date().getFullYear()} Lux Automaton LLC. All rights reserved.</span>
         <div>
-          <a href="https://simafri.com/" rel="sponsored" target="_top">Powered by Simafri VPS</a>
+          <a href="https://www.simafri.com/en/vps/" rel="sponsored" target="_top">Powered by Simafri VPS</a>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/contact">Support</Link>

@@ -31,18 +31,20 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: prefixPath("/images/logo-icon.svg"), type: "image/svg+xml" },
+      { url: prefixPath("/favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: prefixPath("/icon-192.png"), sizes: "192x192", type: "image/png" },
     ],
     apple: [
-      { url: prefixPath("/images/logo.png") },
+      { url: prefixPath("/apple-touch-icon.png"), sizes: "180x180", type: "image/png" },
     ]
   },
   openGraph: {
     title: "Lux Automaton - Private AI Systems for Builders and Founders",
     description: "Lux Automaton is the AI Operating System company providing private, secure AI agents, coding environments, and automated business operating systems.",
     type: "website",
+    siteName: "Lux Automaton",
     url: siteUrl,
-    images: [{ url: socialImage, width: 1200, height: 630, alt: "Lux Automaton — Build the future with AI" }],
+    images: [{ url: socialImage, width: 1200, height: 630, type: "image/jpeg", alt: "Lux Automaton — Build the future with AI" }],
   },
   twitter: {
     card: "summary_large_image",

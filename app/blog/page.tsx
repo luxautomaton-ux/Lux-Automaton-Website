@@ -11,7 +11,9 @@ const news = origin + "/a/";
 const avatar = origin + "/open/lana-avatar.jpg";
 type Story = {slug:string;title:string;sub:string;section:string;has_hero:boolean;has_video:boolean};
 const key = (s:string) => s.toLowerCase().replace(/[^a-z0-9]/g,"");
-const archive = getPublishedArticles();
+const archive = getPublishedArticles().filter((a,i,list) =>
+ list.findIndex(b=>b.slug===a.slug || key(b.title)===key(a.title))===i
+);
 const fallback: Story = {slug:"lux-emergence-intro",title:"Meet Lux Emergence: Inside Our 10-Level AI Trust Lab",sub:"How Lux Automaton tests 14 AI teammates in the open, and why honest failure is how real trust gets built.",section:"Lux Emergence",has_hero:true,has_video:false};
 
 export default function Blog(){
@@ -24,10 +26,10 @@ export default function Blog(){
  fetch(news+"search-index.json",{signal:ctrl.signal,credentials:"omit"})
  .then(r=>{if(!r.ok)throw Error();return r.json()})
  .then((data:Story[])=>{
- const seen=new Set<string>();
+ const seen=new Set<string>(), slugs=new Set<string>();
  const clean=data.filter(x=>{
- if(!x||!/^([a-z0-9-]{1,80})$/.test(x.slug)||typeof x.title!=="string"||typeof x.section!=="string"||typeof x.sub!=="string"||seen.has(key(x.title)))return false;
- seen.add(key(x.title));return true;});
+ if(!x||!/^([a-z0-9-]{1,80})$/.test(x.slug)||typeof x.title!=="string"||typeof x.section!=="string"||typeof x.sub!=="string"||slugs.has(x.slug)||seen.has(key(x.title)))return false;
+ slugs.add(x.slug);seen.add(key(x.title));return true;});
  if(!clean.length)throw Error();
  setFeed(clean);
  }).catch(()=>{if(!ctrl.signal.aborted)setOffline(true)});

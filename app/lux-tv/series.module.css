@@ -1,0 +1,152 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.shelf {
+  scrollbar-width: thin;
+  scrollbar-color: #28516d transparent;
+}
+
+.grid .tile, .shelf .episode {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  border: none !important;
+  box-shadow: none;
+  transition: background-color .2s ease;
+}
+
+.grid .tile:hover, .shelf .episode:hover {
+  transform: none;
+  background-color: #102840 !important;
+}
+
+.grid .tile > div, .shelf .episode > div {
+  border: 0;
+}
+
+.grid .tile > div::after { background: none; }
+.tile > div img, .episode > div img { transition: transform .28s ease; }
+.tile:hover > div img, .episode:hover > div img { transform: scale(1.035); }
+
+.tile > h3, .episode > h3, .episode > p, .episode > small, .episode > a, .tile > footer {
+  margin-inline: 12px;
+}
+
+.grid .tile > footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: auto;
+  padding: 4px 0 14px;
+  font-size: .82rem;
+  color: #b8cede;
+  background: transparent;
+  border: 0;
+}
+
+.grid .tile small, .shelf .episode small { font-size: .82rem; color: #ff7b80; }
+.shelf .episode small { margin-top: auto; padding-block: 6px 14px; }
+.shelf .episode > p { color: #d1dce9; }
+.shelf .episode .story {
+  align-self: flex-start;
+  position: relative;
+  z-index: 3;
+  color: #88e3ff;
+  font-size: .84rem;
+  font-weight: 700;
+  padding-bottom: 14px;
+  text-decoration: none;
+}
+.shelf .episode .story:hover, .picker a:hover { text-decoration: underline; }
+
+.grid .tile .hit, .shelf .episode .hit {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.hit:focus-visible, .grid .tile:focus-visible, .picker :focus-visible {
+  outline: 2px solid #62dcff;
+  outline-offset: -2px;
+}
+
+.picker {
+  padding: 0;
+  margin: auto;
+  background: #081728;
+  color: #fff;
+  width: min(590px, 92vw);
+  max-height: 80dvh;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px #0008;
+  overscroll-behavior: contain;
+}
+.picker::backdrop { background: rgba(0, 5, 14, .82); }
+.picker section { padding: 8px 24px 14px; }
+.picker header, .picker .item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+}
+.grid .picker header h2 { margin: 0; font-size: 1.44rem; }
+.picker .item { border-top: 1px solid #21364b; font-size: .94rem; }
+.picker button {
+  background: transparent;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+}
+.picker header button { font-size: 1.7rem; justify-content: center; width: 44px; }
+.picker a, .picker button:hover, .picker button span { color: #80e2ff; }
+.picker a { text-decoration: none; }
+.item a { flex-shrink: 0; font-size: .85rem; }
+.grid .picker p { margin: 12px 0; color: #c4cee1; }
+@media (max-width: 1080px) { .grid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 10px; }
+  .grid .tile > h3 { font-size: .98rem; margin-inline: 9px; }
+  .grid .tile > footer { margin-inline: 9px; flex-direction: column; align-items: flex-start; }
+  .grid .tile small, .grid .tile > footer { font-size: .75rem; }
+  .shelf { grid-auto-columns: min(80vw, 300px); }
+  .picker .item { flex-wrap: wrap; gap: 4px; }
+}
+@media (max-width: 340px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover > div img, .episode:hover > div img { transform: none; }
+}
+
+
+/* Keep the full-screen player off the animated glass layer on TV browsers. */
+.world :global(.netflix-modal-backdrop) {
+  backdrop-filter: none;
+  background: rgba(2, 6, 16, .94);
+  animation: none;
+}

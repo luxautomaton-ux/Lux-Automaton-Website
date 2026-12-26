@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { LUX_TV_EPISODES, getPublishedTvEpisodes, type TvEpisode } from "@/lib/luxContent";
+import { LUX_TV_EPISODES, LUX_TV_KIDS_EPISODES, isTvEpisodePublished, getPublishedTvEpisodes, type TvEpisode } from "@/lib/luxContent";
 import { prefixPath } from "@/lib/prefix";
 import NetflixVideoPlayerModal from "@/components/NetflixVideoPlayerModal";
+
+import styles from "./series.module.css";
 
 const news = "https://lux-emergence.luxautomaton.workers.dev/a/";
 const premieres: TvEpisode[] = [
@@ -66,7 +68,7 @@ const premieres: TvEpisode[] = [
     "rating": "Unrated",
     "video": "https://lux-emergence.luxautomaton.workers.dev/a/shark-bytes-ep2.mp4",
     "storyUrl": "https://lux-emergence.luxautomaton.workers.dev/a/shark-bytes-ep2",
-    "image": "https://lux-emergence.luxautomaton.workers.dev/a/shark-bytes-ep2.jpg",
+    "image": "/images/lux-tv/shark-bytes-ep2.jpg",
     "description": "A free trial is interest. A paid renewal is evidence.",
     "tags": [
       "Shark Bytes",
@@ -82,7 +84,7 @@ const premieres: TvEpisode[] = [
     "rating": "Unrated",
     "video": "https://lux-emergence.luxautomaton.workers.dev/a/shark-bytes-ep3.mp4",
     "storyUrl": "https://lux-emergence.luxautomaton.workers.dev/a/shark-bytes-ep3",
-    "image": "https://lux-emergence.luxautomaton.workers.dev/a/shark-bytes-ep3.jpg",
+    "image": "/images/lux-tv/shark-bytes-ep3.jpg",
     "description": "Count plates, protect privacy, and price for profit.",
     "tags": [
       "Shark Bytes",
@@ -153,13 +155,120 @@ const members = [
   }
 ];
 
-const rows = [
-  { title: "Featured Original Series", match: "ASA + LANA" },
-  { title: "Lux App Reviews & GitHub Intelligence", match: "App Review" },
-  { title: "Lux Product Demos & Technical Labs", match: "Lux" },
-  { title: "Private AI & Care Operations", match: "Private AI" },
-  { title: "Founder Notes & Vision", match: "Founder" },
-];
+type Member = (typeof members)[number];
+type Series = {
+  name: string;
+  genre: string;
+  poster: string;
+  episodes: TvEpisode[];
+  locked: Member[];
+  href?: string;
+};
+
+function catalog(published: TvEpisode[], originals: TvEpisode[]): Series[] {
+  const series: Series[] = [];
+  function add(name: string, genre: string, episodes: TvEpisode[], poster = episodes[0]?.image, locked: Member[] = [], href?: string) {
+    if (poster && (episodes.length || locked.length || href)) series.push({ name, genre, episodes, poster, locked, href });
+  }
+  function episodesOf(name: string) {
+    return published.filter(ep => ep.series === name);
+  }
+  add("Asa + LANA", "Behind the scenes", episodesOf("ASA + LANA"));
+  add("AI With LANA", "Lux News", [], "/images/lana-executive-office.jpg", [], news + "section-video");
+  add("Lux AI Kids", "Kids & family", [], "/images/lux-kids-poster.jpg", [], "/lux-tv-kids");
+  add("Dr. Dooley’s Smart Health", "Science & health", LUX_TV_KIDS_EPISODES
+    .filter(ep => ep.series === "Lux Kids TV" && isTvEpisodePublished(ep))
+    .map(ep => ({ ...ep, storyUrl: "/blog/" + ep.slug })));
+
+  const shows: Record<string, [string, string]> = {
+    "The Hood Nurse": ["ER comedy", "hood-nurse"],
+    "Shark Bytes": ["Pitch comedy", "shark-bytes"],
+    "AI Court": ["Courtroom comedy", "ai-court"],
+    "Auto Mates": ["Office sitcom", "auto-mates"],
+    "Brother in AI": ["Founder comedy", "bros"],
+    "Lux Heat": ["Action", "heat"]
+  };
+  const live = new Set(originals.map(ep => ep.slug));
+  const names = new Set([...Object.keys(shows), ...originals.map(ep => ep.series)]);
+  for (const name of names) {
+    const episodes = originals.filter(ep => ep.series === name)
+      .sort((a, b) => a.slug.localeCompare(b.slug, "en", { numeric: true }));
+    const locked = members.filter(ep => ep.series === name &&
+      !live.has(ep.url.substring(ep.url.lastIndexOf("/") + 1).replace("#ep-", "-ep")));
+    const style = Object.prototype.hasOwnProperty.call(shows, name) ? shows[name] : undefined;
+    add(name, style?.[0] ?? "Lux Originals", episodes, style ? "/images/lux-tv/show-" + style[1] + ".jpg" : episodes[0]?.image, locked);
+  }
+  add("Lux App Review", "Apps & open source", episodesOf("Lux App Review"));
+  add("Founder Notes", "Business & vision", episodesOf("Founder Notes"));
+  return series;
+}
+
+function SeriesCard({ show, play }: { show: Series; play: (episode: TvEpisode) => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const count = show.episodes.length + show.locked.length;
+  const label = show.href ? "Watch →" : count + (count === 1 ? " episode" : " episodes");
+  const content = <>
+    <div>
+      <Image style={show.name === "AI With LANA" ? { objectPosition: "50% 9%" } : undefined} src={prefixPath(show.poster)} alt="" fill unoptimized sizes="(max-width: 700px) 50vw, 360px" />
+    </div>
+    <h3>{show.name}</h3>
+    <footer><small>{show.genre}</small><span>{show.locked.length && !show.episodes.length ? "Members" : label}</span></footer>
+  </>;
+  if (show.href) return <a className={"tv-card " + styles.tile} href={prefixPath(show.href)}>{content}</a>;
+  return (
+    <article className={"tv-card " + styles.tile}>
+      {content}
+      <button type="button" className={styles.hit} aria-label={"Browse " + show.name}
+        aria-haspopup="dialog" onClick={() => dialog.current?.showModal()} />
+      <dialog ref={dialog} className={styles.picker} aria-label={show.name}
+        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
+        <section>
+          <header>
+            <h2>{show.name}</h2>
+            <button type="button" aria-label="Close episodes" onClick={() => dialog.current?.close()}>×</button>
+          </header>
+          {show.episodes.map(ep => (
+            <div key={ep.slug} className={styles.item}>
+              <button type="button" onClick={() => { dialog.current?.close(); play(ep); }}>
+                <span aria-hidden="true">▶</span>{ep.title}
+              </button>
+              {ep.storyUrl && <a href={prefixPath(ep.storyUrl)}>Read story →</a>}
+            </div>
+          ))}
+          {show.locked.length > 0 && <p>Member sign-in required</p>}
+          {show.locked.map(ep => (
+            <a key={ep.url} className={styles.item} href={ep.url}>
+              <span>Episode {ep.number} · {ep.title}</span><span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </section>
+      </dialog>
+    </article>
+  );
+}
+
+function EpisodeShelf({ episodes, play, stories = false }: {
+  episodes: TvEpisode[];
+  play: (ep: TvEpisode) => void;
+  stories?: boolean;
+}) {
+  return <div className={"tv-shelf " + styles.shelf}>
+    {episodes.map(ep => (
+      <article className={"tv-card " + styles.episode} key={ep.slug}>
+        <div>
+          <Image src={prefixPath(ep.image)} alt="" unoptimized fill sizes="310px" />
+          <span>{ep.duration}</span>
+        </div>
+        <h3>{ep.title}</h3>
+        <p>{ep.description}</p>
+        <small>{ep.tags.join(" / ")}</small>
+        <button type="button" aria-label={"Watch " + ep.title} className={styles.hit} onClick={() => play(ep)} />
+        {stories && ep.storyUrl && <a href={ep.storyUrl} className={styles.story}>Read story →</a>}
+      </article>
+    ))}
+  </div>;
+}
+
 
 export default function LuxTvPage() {
   const [selectedEpisode, setSelectedEpisode] = useState<TvEpisode | null>(null);
@@ -187,10 +296,12 @@ export default function LuxTvPage() {
     return () => controller.abort();
   }, []);
   const publishedEpisodes = getPublishedTvEpisodes();
+  const shows = catalog(publishedEpisodes, originals);
+  const extras = publishedEpisodes.filter(ep => !shows.some(show => show.episodes.some(item => item.slug === ep.slug)));
   const featured = publishedEpisodes[0] || LUX_TV_EPISODES[0];
 
   return (
-    <main className="tv-world">
+    <main className={"tv-world " + styles.world}>
       {/* HERO SECTION */}
       <section className="tv-hero">
         <video
@@ -254,74 +365,21 @@ export default function LuxTvPage() {
         </div>
       </section>
 
-      {/* EPISODE ROWS */}
-      <section className="tv-rows" aria-label="Lux TV episode shelves">
-        {originals.length > 0 && <div className="tv-row" id="originals">
+      <section className="tv-rows" aria-label="Lux TV">
+        {originals.length > 0 && <div className="tv-row" id="originals" style={{ scrollMarginTop: 96 }}>
           <h2>New on Lux TV</h2>
-          <div className="tv-shelf">
-            {originals.map(ep => (
-              <article className="tv-card" key={ep.slug} style={{ position: "relative" }}>
-                <div>
-                  <Image src={ep.image} alt="" unoptimized fill sizes="320px" />
-                  <span>{ep.duration}</span>
-                </div>
-                <small>{ep.tags.join(" / ")}</small>
-                <h3>{ep.title}</h3>
-                <p>{ep.description}</p>
-                <button type="button" aria-label={"Watch " + ep.title} onClick={() => setSelectedEpisode(ep)}
-                  style={{ position: "absolute", inset: 0, width: "100%", cursor: "pointer", zIndex: 1, background: "transparent", borderRadius: "inherit" }} />
-                <a href={ep.storyUrl} style={{ position: "relative", zIndex: 2, color: "#75ebff", fontWeight: 700 }}>Read story →</a>
-              </article>
-            ))}
-          </div>
+          <EpisodeShelf episodes={originals} play={setSelectedEpisode} stories />
         </div>}
-        {rows.map((row) => {
-          const episodes = row.match
-            ? publishedEpisodes.filter(
-                (episode) =>
-                  episode.series.toLowerCase().includes(row.match.toLowerCase()) ||
-                  episode.tags.some((tag) => tag.toLowerCase().includes(row.match.toLowerCase()))
-              )
-            : publishedEpisodes;
-          
-          const displayEpisodes = episodes.length > 0 ? episodes : publishedEpisodes;
-
-          return (
-            <div className="tv-row" key={row.title}>
-              <h2>{row.title}</h2>
-              <div className="tv-shelf">
-                {displayEpisodes.map((episode) => (
-                  <article
-                    className="tv-card"
-                    key={episode.slug}
-                    onClick={() => setSelectedEpisode(episode)}
-                    style={{ cursor: "pointer" }}
-                  >
-                    <div>
-                      <Image src={prefixPath(episode.image)} alt={episode.title} fill sizes="320px" />
-                      <span>{episode.duration}</span>
-                    </div>
-                    <h3>{episode.title}</h3>
-                    <p>{episode.description}</p>
-                    <small>{episode.tags.join(" / ")}</small>
-                  </article>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-        <div className="tv-row">
-          <h2>More episodes on Lux Emergence</h2>
-          <p>Member sign-in required</p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(245px,100%),1fr))", gap: 12 }}>
-            {members.filter(ep => !originals.some(o => o.slug === ep.url.split("/").pop()?.replace("#ep-", "-ep"))).map(ep => (
-              <a key={ep.url} href={ep.url} style={{ padding: 18, background: "#131729", color: "white", borderRadius: 14 }}>
-                <small style={{ color: "#75ebff" }}>{ep.series} · Episode {ep.number}</small>
-                <strong style={{ display: "block", marginTop: 6 }}>{ep.title} ↗</strong>
-              </a>
-            ))}
+        <div className="tv-row" id="series" style={{ scrollMarginTop: 96 }}>
+          <h2>Featured Original Series</h2>
+          <div className={styles.grid}>
+            {shows.map(show => <SeriesCard key={show.name} show={show} play={setSelectedEpisode} />)}
           </div>
         </div>
+        {extras.length > 0 && <div className="tv-row">
+          <h2>Workshops &amp; Product Demos</h2>
+          <EpisodeShelf episodes={extras} play={setSelectedEpisode} />
+        </div>}
       </section>
 
       {/* NETFLIX PREVIEW / VIDEO PLAYER MODAL */}

@@ -138,6 +138,9 @@ export default function NetflixVideoPlayerModal({ episode, onClose }: NetflixVid
             <video
               src={prefixPath(episode.video || "/videos/lux-automaton-intro.mp4")}
               controls
+              playsInline
+              poster={prefixPath(episode.image)}
+              aria-label={episode.title}
               autoPlay
               className="cinema-video"
               style={episode.zoom ? { transform: "scale(1.10)", transformOrigin: "center center" } : undefined}

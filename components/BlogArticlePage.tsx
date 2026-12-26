@@ -57,11 +57,7 @@ export default function BlogArticlePage({ article }: { article: BlogArticle }) {
     <main className="blog-detail-world">
       <section className="blog-detail-hero">
         <div className="blog-detail-hero-media">
-          {article.video ? (
-            <video src={prefixPath(article.video)} poster={prefixPath(article.image)} autoPlay loop muted playsInline aria-label={`${article.title} preview`} />
-          ) : (
-            <Image src={prefixPath(article.image)} alt={article.title} fill priority sizes="100vw" />
-          )}
+          <Image src={prefixPath(article.image)} alt={article.title} fill priority sizes="100vw" />
         </div>
         <div className="blog-detail-hero-overlay" />
         <div className="blog-detail-hero-copy">
@@ -82,6 +78,17 @@ export default function BlogArticlePage({ article }: { article: BlogArticle }) {
         </aside>
 
         <article className="blog-detail-article">
+          {article.video && (
+            <figure style={{ margin: "0 0 32px" }} id="watch">
+              <video aria-label={article.title} controls playsInline preload="metadata"
+                poster={prefixPath(article.image)} src={prefixPath(article.video)}
+                style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "contain", background: "#000", borderRadius: 16 }} />
+              <figcaption style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, paddingTop: 12 }}>
+                <Link href="/lux-tv">Explore Lux TV →</Link>
+                <a href={prefixPath(article.video)} target="_blank" rel="noopener">Open video ↗</a>
+              </figcaption>
+            </figure>
+          )}
           {article.plannerUrl && (
             <div className="blog-detail-resource">
               <span>Free activity or planner</span>

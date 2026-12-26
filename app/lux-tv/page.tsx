@@ -304,14 +304,7 @@ export default function LuxTvPage() {
     <main className={"tv-world " + styles.world}>
       {/* HERO SECTION */}
       <section className="tv-hero">
-        <video
-          className="world-hero-video"
-          src={prefixPath(featured?.video || "/videos/lux-automaton-intro.mp4")}
-          autoPlay
-          loop
-          muted
-          playsInline
-        />
+        <Image className="world-hero-video" src={prefixPath(featured.image)} alt="" fill unoptimized priority />
         <div className="world-hero-shade" />
         <div className="tv-copy">
           <p>LUX TV ORIGINAL SERIES</p>

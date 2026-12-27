@@ -1,0 +1,71 @@
+.luxEmergenceBanner {
+  position: relative;
+  width: min(960px, 100% - 32px);
+  margin: clamp(20px, 3vw, 40px) auto;
+  scroll-margin-top: 112px;
+  font-family: Montserrat, system-ui, sans-serif;
+}
+
+.luxEmergenceBanner a {
+  display: block;
+  background: #090d1b;
+  color: #7ce9ee;
+  text-decoration: none;
+  border-radius: 12px;
+  overflow: hidden;
+  outline: 1px solid #23384c;
+}
+
+.luxEmergenceBanner picture,
+.luxEmergenceBanner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.luxEmergenceBanner a > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 86px 8px 16px;
+  min-height: 48px;
+  box-sizing: border-box;
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 700;
+  border-top: 1px solid #23384c;
+}
+
+.luxEmergenceBanner a:hover { outline-color: #7ce9ee; }
+.luxEmergenceBanner a:hover > span { color: white; }
+.luxEmergenceBanner a b { font-size: 1.25em; }
+.luxEmergenceBanner small { display: none; }
+@media (max-width: 639px) {
+  .luxEmergenceBanner small {
+    display: block;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #d2dbed;
+  }
+}
+.luxEmergenceBanner button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  width: 76px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+  color: #c5cde1;
+  font: 600 13px Montserrat, system-ui, sans-serif;
+  cursor: pointer;
+}
+.luxEmergenceBanner button:hover { color: #7ce9ee; }
+.luxEmergenceBanner :is(a,button):focus-visible {
+  outline: 2px solid #7ce9ee;
+  outline-offset: 2px;
+}

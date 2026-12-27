@@ -1,4 +1,5 @@
 import WebsiteBanner from "@/components/WebsiteBanner";
+import EmergenceBanner from "@/components/EmergenceBanner";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { seoCanonical } from "@/lib/seoCanonical";
@@ -167,6 +168,8 @@ export default function HomePage() {
 
         </div>
       </section>
+
+      <EmergenceBanner />
 
       <section className="lux26-product-band">
         <div className="lux26-site-width">

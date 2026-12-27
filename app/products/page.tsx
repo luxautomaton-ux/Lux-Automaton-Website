@@ -9,7 +9,7 @@ import { seoCanonical } from "@/lib/seoCanonical";
 export const metadata: Metadata = {
   alternates: { canonical: seoCanonical("products") },
   title: "Products — Lux Automaton",
-  description: "Explore LANA Live for Mac, Lux Commander for Mac and Windows, the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
+  description: "Explore Lux Workstations, LANA Live for Mac, Lux Commander for Mac and Windows, the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
 };
 
 const catalog = [
@@ -28,6 +28,14 @@ const catalog = [
     image: "/images/product-exact/lux-commander-box.webp",
     href: "#lux-commander",
     tags: ["Mac", "Windows", "AI Tools"],
+  },
+  {
+    name: "Lux Workstations",
+    line: "Give your AI a computer.",
+    copy: "Try six virtual desks, follow a simulated task and take control in your browser.",
+    image: "/images/product-exact/lux-workstations-box.webp",
+    href: "#workstations-overview",
+    tags: ["AI agents", "Browser", "Offline demo"],
   },
   {
     name: "Lux Agent Desktop",
@@ -163,6 +171,25 @@ export default function ProductsPage() {
       </section>
 
       <div className="lux26-site-width">
+          <section className={styles.spotlight} id="workstations-overview" style={{ marginTop: 32 }} aria-labelledby="workstations-title">
+            <div className={styles.photo} style={{ background: "#060606" }}>
+              <Image src={prefixPath("/images/product-exact/workstations-preview.webp")} width={1366} height={880}
+                alt="The Lux Workstations demo showing six desks from Assistant to Review" style={{objectFit:"contain", objectPosition:"center"}} unoptimized />
+            </div>
+            <div className={styles.copy}>
+              <span>FREE INTERACTIVE DEMO</span>
+              <h2 id="workstations-title" style={{fontSize:"clamp(26px, 3.6vw, 52px)"}}>Lux <em>Workstations</em></h2>
+              <p>Give each AI agent a desk of its own. See what that feels like in a browser demo with six simulated Linux desktops.</p>
+              <ul>
+                <li><strong>Pick a desk.</strong> Open Research, Development or another workspace and follow a sample task.</li>
+                <li><strong>Step in.</strong> Try the controls and see how you can take over a session.</li>
+                <li><strong>Explore Lux Connect.</strong> Browse 202 entries and try a local text export without signing into an account.</li>
+              </ul>
+              <a href="https://lux-workstations.luxautomaton.workers.dev/" target="_top"><Monitor size={17} aria-hidden="true" /> Explore Workstations</a>{" "}
+              <a href="https://lux-workstations.luxautomaton.workers.dev/download" target="_top">Get the offline demo</a>
+              <small>The demo simulates computer use. It does not provision a cloud computer or connect a live agent.</small>
+            </div>
+          </section>
           <section className={styles.spotlight} id="lana-live-overview" style={{ marginTop: 32 }} aria-labelledby="lana-title">
             <div className={styles.photo}>
               <Image src={prefixPath("/images/product-exact/lana-live.webp")} width={1672} height={941}

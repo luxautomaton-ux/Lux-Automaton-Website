@@ -14,6 +14,14 @@ export const metadata: Metadata = {
 
 const catalog = [
   {
+    name: "LANA Live",
+    line: "Your Mac menu bar assistant.",
+    copy: "Ask by voice, read Lux News, check traffic and weather, or chat with a local AI model.",
+    image: "/images/product-exact/lana-live-box.webp",
+    href: "#lana-live-overview",
+    tags: ["Voice", "Maps", "Local AI"],
+  },
+  {
     name: "Lux Agent Desktop",
     line: "Your full AI workspace.",
     copy: "LANA, your AI team, files, workflows, tools, approvals, and business context in one command center.",
@@ -128,7 +136,25 @@ export default function ProductsPage() {
             )}
           </div>
 
-          <section className={styles.spotlight} id="lana-live" aria-labelledby="lana-title">
+          <div className="lux26-catalog-grid" id="lana-live" style={{ scrollMarginTop: 110 }}>
+            {catalog.map((item)=>(
+              <Link href={item.href} className="lux26-catalog-card" key={item.name}>
+                <div className="lux26-catalog-media">
+                  <Image src={prefixPath(item.image)} alt={item.name + " product package"} width={900} height={1100} unoptimized />
+                </div>
+                <h2>{item.name}</h2>
+                <strong>{item.line}</strong>
+                <p>{item.copy}</p>
+                <div className="lux26-tag-row">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
+                <b>Learn More →</b>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="lux26-site-width">
+          <section className={styles.spotlight} id="lana-live-overview" style={{ marginTop: 32 }} aria-labelledby="lana-title">
             <div className={styles.photo}>
               <Image src={prefixPath("/images/product-exact/lana-live.webp")} width={1672} height={941}
                 alt="LANA at the microphone in the Lux Automaton studio" unoptimized />
@@ -146,23 +172,7 @@ export default function ProductsPage() {
               <small>Password required · Optional local chat needs macOS 14 or later. News, weather and maps use the internet.</small>
             </div>
           </section>
-
-          <div className="lux26-catalog-grid">
-            {catalog.map((item)=>(
-              <Link href={item.href} className="lux26-catalog-card" key={item.name}>
-                <div className="lux26-catalog-media">
-                  <Image src={prefixPath(item.image)} alt={item.name + " product package"} width={900} height={1100} unoptimized />
-                </div>
-                <h2>{item.name}</h2>
-                <strong>{item.line}</strong>
-                <p>{item.copy}</p>
-                <div className="lux26-tag-row">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-                <b>Learn More →</b>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      </div>
 
       <section className="lux26-product-platform">
         <div className="lux26-site-width">

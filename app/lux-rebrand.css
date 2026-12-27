@@ -426,16 +426,22 @@ body {
   transform: translate(0, 8px);
 }
 
-.lux26-drop:hover .lux26-drop-panel,
-.lux26-drop:focus-within .lux26-drop-panel {
+.lux26-drop-panel[hidden] {
+  display: none;
+}
+
+.lux26-drop-panel:not([hidden]) {
   opacity: 1;
   visibility: visible;
   transform: translate(-50%, 0);
 }
 
-.lux26-drop:hover .lux26-drop-panel-right,
-.lux26-drop:focus-within .lux26-drop-panel-right {
+.lux26-drop-panel-right:not([hidden]) {
   transform: translate(0, 0);
+}
+
+.lux26-drop > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
 }
 
 .lux26-drop-panel a {

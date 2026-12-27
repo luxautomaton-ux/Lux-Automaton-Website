@@ -56,10 +56,10 @@ const products = [
     href: "/products#lux-verify",
   },
   {
-    name: "Warm Connect",
+    name: "Lux WarmConnect",
     line: "People. Opportunities. Growth.",
     image: "/images/home-product-packages-v2/warmconnect.webp",
-    href: "/products/lux-warmconnect",
+    href: "/products#lux-warmconnect",
   },
   {
     name: "Business Launch OS",

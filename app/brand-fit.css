@@ -1,0 +1,21 @@
+@media(max-width:600px) {
+  .community-world .community-grid { grid-template-columns: minmax(0,1fr); padding-block: 44px; }
+  .community-world .community-grid > a { min-width: 0; padding: clamp(19px,6vw,32px); }
+  .community-world .community-grid h2 { font-size:clamp(26px,8vw,42px); overflow-wrap:anywhere; }
+  .community-world .community-join form { grid-template-columns: minmax(0,1fr); }
+  .community-world .community-join input { min-width:0; width:100%; }
+  .tv-copy h1 { font-size:clamp(28px,9vw,52px); line-height:1.04; word-break:normal; overflow-wrap:anywhere; }
+}
+.lux26-products .catalog-title {
+  margin: 0 0 1rem;
+  font: 850 clamp(1.8rem,4vw,3.25rem)/1.08 Montserrat, sans-serif;
+  color:var(--lux-paper,#f8fafc);
+  letter-spacing:-.045em;
+}
+.lux26-products .lux26-catalog-card[id] { scroll-margin-top: 110px; }
+@media (max-width:480px) {
+  .contact-grid > *, .contact-grid .glass-card { min-width: 0; overflow-wrap: anywhere; }
+  .contact-grid .glass-card { padding: 20px !important; }
+  .contact-grid .glass-card > div[style*="grid-template-columns"] { grid-template-columns: minmax(0,1fr) !important; }
+  .lux26-download .lux26-requirements > .lux26-site-width { grid-template-columns: minmax(0,1fr); }
+}

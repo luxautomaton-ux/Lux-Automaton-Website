@@ -71,7 +71,6 @@ export default function Footer() {
         <div>
           <a href="https://www.simafri.com/en/vps/" rel="sponsored" target="_top">Powered by Simafri VPS</a>
           <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
           <Link href="/contact">Support</Link>
         </div>
       </div>

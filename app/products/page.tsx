@@ -42,7 +42,7 @@ const catalog = [
     line: "Remember more. Do more.",
     copy: "Give Lux Agent structured context, preferences, operating knowledge, and continuity across the work.",
     image: "/images/product-exact/memory-packs.webp",
-    href: "/products#memory-packs",
+    href: "/products/lux-agent",
     tags: ["Context", "Knowledge", "Continuity"],
   },
   {
@@ -74,7 +74,7 @@ const catalog = [
     line: "Know the connection. Start the conversation.",
     copy: "Relationship intelligence and outreach support for finding the right people and managing meaningful follow-up.",
     image: "/images/product-exact/warmconnect.webp",
-    href: "/products/lux-warmconnect",
+    href: "/contact",
     tags: ["Relationships", "Outreach", "Follow-Up"],
   },
   {
@@ -114,7 +114,7 @@ const platform = [
 
 export default function ProductsPage() {
   return (
-    <main className="lux26-products">
+    <div className="lux26-products">
       <section className="lux26-products-hero lux26-products-hero-video" aria-label="Lux Automaton product ecosystem">
         <video
           className="lux26-products-banner-film"
@@ -130,6 +130,7 @@ export default function ProductsPage() {
 
       <section className="lux26-catalog-shell">
         <div className="lux26-site-width">
+          <h1 className="catalog-title">Lux Automaton products</h1>
           <div className="lux26-filter-strip" aria-label="Product categories">
             {["All Products","AI Workspace","Automation","Memory","Training","Communication","Portable"].map((label,index)=>
               <span className={index===0?"active":""} key={label}>{label}</span>
@@ -138,7 +139,7 @@ export default function ProductsPage() {
 
           <div className="lux26-catalog-grid" id="lana-live" style={{ scrollMarginTop: 110 }}>
             {catalog.map((item)=>(
-              <Link href={item.href} className="lux26-catalog-card" key={item.name}>
+              <Link href={item.href} className="lux26-catalog-card" id={item.name === "LANA Live" ? undefined : item.name.toLowerCase().replaceAll(" ", "-")} key={item.name}>
                 <div className="lux26-catalog-media" style={{ display: "block" }}>
                   <Image src={prefixPath(item.image)} alt={item.name + " product package"} width={900} height={1100} style={{ width: "100%", height: "100%", objectFit: "contain" }} unoptimized />
                 </div>
@@ -146,7 +147,7 @@ export default function ProductsPage() {
                 <strong>{item.line}</strong>
                 <p>{item.copy}</p>
                 <div className="lux26-tag-row">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-                <b>Learn More →</b>
+                <b>{item.name === "Lux WarmConnect" ? "Ask about WarmConnect" : item.name === "Memory Packs" ? "Explore Lux Agent" : "Learn More"} →</b>
               </Link>
             ))}
           </div>
@@ -205,6 +206,6 @@ export default function ProductsPage() {
           <div><ShieldCheck size={34}/><span><strong>Human Control</strong><small>Approvals stay visible.</small></span></div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

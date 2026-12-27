@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./lux-rebrand.css";
+import "./brand-fit.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LanaChatWidget from "@/components/LanaChatWidget";

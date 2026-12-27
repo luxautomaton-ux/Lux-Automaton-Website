@@ -139,8 +139,8 @@ export default function ProductsPage() {
           <div className="lux26-catalog-grid" id="lana-live" style={{ scrollMarginTop: 110 }}>
             {catalog.map((item)=>(
               <Link href={item.href} className="lux26-catalog-card" key={item.name}>
-                <div className="lux26-catalog-media">
-                  <Image src={prefixPath(item.image)} alt={item.name + " product package"} width={900} height={1100} unoptimized />
+                <div className="lux26-catalog-media" style={{ display: "block" }}>
+                  <Image src={prefixPath(item.image)} alt={item.name + " product package"} width={900} height={1100} style={{ width: "100%", height: "100%", objectFit: "contain" }} unoptimized />
                 </div>
                 <h2>{item.name}</h2>
                 <strong>{item.line}</strong>

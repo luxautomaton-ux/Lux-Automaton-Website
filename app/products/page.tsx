@@ -9,7 +9,7 @@ import { seoCanonical } from "@/lib/seoCanonical";
 export const metadata: Metadata = {
   alternates: { canonical: seoCanonical("products") },
   title: "Products — Lux Automaton",
-  description: "Explore LANA Live for Mac, the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
+  description: "Explore LANA Live for Mac, Lux Commander for Mac and Windows, the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
 };
 
 const catalog = [
@@ -20,6 +20,14 @@ const catalog = [
     image: "/images/product-exact/lana-live-box.webp",
     href: "#lana-live-overview",
     tags: ["Voice", "Maps", "Local AI"],
+  },
+  {
+    name: "Lux Commander",
+    line: "Connect AI to your computers.",
+    copy: "Pair a Mac or PC, choose what AI can edit, and see each request in one dashboard.",
+    image: "/images/product-exact/lux-commander-box.webp",
+    href: "#lux-commander",
+    tags: ["Mac", "Windows", "AI Tools"],
   },
   {
     name: "Lux Agent Desktop",
@@ -171,6 +179,24 @@ export default function ProductsPage() {
               </ul>
               <a href="https://lana-live.pages.dev/access"><LockKeyhole size={17} aria-hidden="true" /> Access LANA Live</a>
               <small>Password required · Optional local chat needs macOS 14 or later. News, weather and maps use the internet.</small>
+            </div>
+          </section>
+          <section className={styles.spotlight} id="lux-commander" aria-labelledby="commander-title">
+            <div className={styles.photo}>
+              <Image src={prefixPath("/images/product-exact/lux-commander-studio.webp")} width={1560} height={878}
+                alt="A laptop and compact desktop beside a window overlooking the city at night" unoptimized />
+            </div>
+            <div className={styles.copy}>
+              <span>PRIVATE PREVIEW · MAC &amp; WINDOWS</span>
+              <h2 id="commander-title">Lux <em>Commander</em></h2>
+              <p>Ask your AI assistant to find a draft on your Mac or update a project file on your PC. Lux Commander connects the computers you choose to tools like ChatGPT and Claude.</p>
+              <ul>
+                <li><strong>Connect two computers.</strong> Select Add device, then enter the dashboard address and a one-time code on each computer.</li>
+                <li><strong>Choose what AI can change.</strong> Start with read-only access or allow routine edits in Lux Workspace. Replacing or deleting a file needs approval.</li>
+                <li><strong>Stay in control.</strong> Check which devices are online, review activity and revoke access from the dashboard.</li>
+              </ul>
+              <a href="https://lux-commander.luxautomaton.workers.dev/access"><LockKeyhole size={17} aria-hidden="true" /> Access Lux Commander</a>
+              <small>Preview password required · Account setup is by invitation. Windows testing is in progress.</small>
             </div>
           </section>
       </div>

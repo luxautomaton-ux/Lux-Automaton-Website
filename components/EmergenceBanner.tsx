@@ -21,7 +21,9 @@ export default function EmergenceBanner() {
 
   return (
     <div className="luxEmergenceBanner" id="lux-emergence">
-      <a href="https://lux-emergence.luxautomaton.workers.dev/" aria-label="Open Lux Emergence, the 10-level AI trust lab">
+      {/* The custom domain frames the homepage. The lab requires a top-level visit. */}
+      <a href="https://lux-emergence.luxautomaton.workers.dev/" target="_top"
+        aria-label="Open Lux Emergence, the 10-level AI trust lab">
         <picture>
           {playing === null && <source media={motionQuery} srcSet={still} />}
           <img

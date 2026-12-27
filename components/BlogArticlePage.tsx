@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogArticle } from "@/lib/luxContent";
+import { archiveArt } from "@/lib/archiveArt";
 import { prefixPath } from "@/lib/prefix";
 import SocialShare from "@/components/SocialShare";
 
@@ -53,8 +54,22 @@ function ArticleParagraph({ paragraph, index }: { paragraph: string; index: numb
 }
 
 export default function BlogArticlePage({ article }: { article: BlogArticle }) {
+  const art = archiveArt(article.slug);
+  const deck = article.deck.replace(/^# +/, "").trim();
   return (
     <main className="blog-detail-world">
+      {art ? (
+        <header className="blog-detail-hero-copy" style={{ paddingBottom: 0, paddingTop: "clamp(7rem,9vw,9rem)" }}>
+          <Link href="/blog" className="blog-detail-back">← Lux News / All stories</Link>
+          <p>{article.audience} · {article.category}</p>
+          <h1 style={{fontSize: "clamp(2.15rem,4.4vw,4.25rem)", lineHeight:1.08, overflowWrap:"anywhere", textWrap:"balance"}}>{article.title}</h1>
+          {deck && deck !== article.title && <strong>{deck}</strong>}
+          <div className="blog-detail-meta"><span>{article.date}</span><span>{article.readTime}</span>
+            {article.video && <a href="#watch" style={{color:"#77ecda"}}>Watch video ↓</a>}
+          </div>
+          {!article.video && <img src={art} width={1600} height={900} alt="" style={{display:"block",width:"100%",height:"auto",borderRadius:16,marginTop:32}} />}
+        </header>
+      ) : (
       <section className="blog-detail-hero">
         <div className="blog-detail-hero-media">
           <Image src={prefixPath(article.image)} alt={article.title} fill priority sizes="100vw" />
@@ -69,19 +84,20 @@ export default function BlogArticlePage({ article }: { article: BlogArticle }) {
         </div>
       </section>
 
+      )}
       <section className="blog-detail-shell">
         <aside className="blog-detail-sidebar">
           <p>In this story</p>
-          {article.takeaways.map((takeaway, index) => <span key={takeaway}><b>{String(index + 1).padStart(2, "0")}</b>{takeaway}</span>)}
+          {article.takeaways.map((takeaway, index) => <span key={takeaway}><b>{String(index + 1).padStart(2, "0")}</b>{art ? takeaway.replace(/^\d+\s*—\s*/, "") : takeaway}</span>)}
           {article.plannerUrl && <a href={prefixPath(article.plannerUrl)} target="_blank" rel="noreferrer">Download the free guide ↓</a>}
           <SocialShare title={article.title} text={article.deck} />
         </aside>
 
-        <article className="blog-detail-article">
+        <article className="blog-detail-article" style={art ? {overflowWrap:"anywhere"} : undefined}>
           {article.video && (
-            <figure style={{ margin: "0 0 32px" }} id="watch">
+            <figure style={{ margin: "0 0 32px", scrollMarginTop: 110 }} id="watch">
               <video aria-label={article.title} controls playsInline preload="metadata"
-                poster={prefixPath(article.image)} src={prefixPath(article.video)}
+                poster={art ?? prefixPath(article.image)} src={prefixPath(article.video)}
                 style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "contain", background: "#000", borderRadius: 16 }} />
               <figcaption style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 12, paddingTop: 12 }}>
                 <Link href="/lux-tv">Explore Lux TV →</Link>
@@ -97,7 +113,7 @@ export default function BlogArticlePage({ article }: { article: BlogArticle }) {
               <a href={prefixPath(article.plannerUrl)} target="_blank" rel="noreferrer">Open the free guide →</a>
             </div>
           )}
-          {article.body.map((paragraph, index) => <ArticleParagraph key={`${article.slug}-${index}`} paragraph={paragraph} index={index} />)}
+          {article.body.map((paragraph, index) => art && index === 0 && paragraph === "# " + article.title ? null : <ArticleParagraph key={`${article.slug}-${index}`} paragraph={paragraph} index={index} />)}
         </article>
       </section>
     </main>

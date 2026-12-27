@@ -3,6 +3,7 @@
 import {useEffect, useRef, useState} from "react";
 import Link from "next/link";
 import {getPublishedArticles} from "@/lib/luxContent";
+import {archiveArt} from "@/lib/archiveArt";
 import {prefixPath} from "@/lib/prefix";
 import "./edition.css";
 
@@ -66,8 +67,8 @@ export default function Blog(){
    return ()=>io.disconnect();
  },[]);
  const titles=new Set(feed.map(x=>key(x.title)));
- const cards=[...feed.map(x=>({title:x.title,cat:x.section,url:news+x.slug,img:x.has_hero?news+x.slug+".jpg":avatar,video:x.has_video,local:false})),
- ...archive.filter(a=>!titles.has(key(a.title))).map(a=>({title:a.title,cat:a.audience,url:"/blog/"+a.slug,img:prefixPath(a.image),video:!!a.video,local:true}))];
+ const cards=[...feed.map(x=>({title:x.title,cat:x.section,url:news+x.slug,img:archiveArt(x.slug) ?? (x.has_hero?news+x.slug+".jpg":avatar),video:x.has_video,local:false})),
+ ...archive.filter(a=>!titles.has(key(a.title))).map(a=>({title:a.title,cat:a.audience,url:"/blog/"+a.slug,img:archiveArt(a.slug) ?? prefixPath(a.image),video:!!a.video,local:true}))];
  const categories=["All",...Array.from(new Set(cards.map(c=>c.cat)))];
  const shown=cards.filter(c=>(filter==="All"||(filter==="Video"?c.video:filter===c.cat))&&c.title.toLowerCase().includes(term.trim().toLowerCase()));
  const ticker=feed.slice(1,13);

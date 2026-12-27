@@ -1,0 +1,730 @@
+{
+  "asa-lana-ep8-the-story-remembers": {
+    "photo": "scene-09.webp",
+    "section": "Narrative Core",
+    "title": "What happens after a choice?",
+    "alt": "Asa and LANA consider two paths through the same story.",
+    "sub": "A decision leaves a trail",
+    "steps": [
+      [
+        "Origin",
+        "Which scene set the rule?"
+      ],
+      [
+        "Decision",
+        "Who approved the change?"
+      ],
+      [
+        "Consequence",
+        "Which later scenes depend on it?"
+      ]
+    ],
+    "person": "Asa",
+    "q": "If we undo this decision, which scenes would we have to reshoot?",
+    "short": false
+  },
+  "claude-design-3d-scrolling-animations": {
+    "photo": "scene-00.webp",
+    "section": "Motion design",
+    "title": "A scroll starts on paper",
+    "alt": "LANA sketches how a glass cube will turn as the reader scrolls.",
+    "sub": "Five beats for a single scroll",
+    "steps": [
+      [
+        "Arrival",
+        "Show the whole cube."
+      ],
+      [
+        "Reveal",
+        "Turn it toward the light."
+      ],
+      [
+        "Explain",
+        "Pull the layers apart."
+      ],
+      [
+        "Transform",
+        "Bring them back together."
+      ],
+      [
+        "Resolve",
+        "Return control to the reader."
+      ]
+    ],
+    "person": "LANA",
+    "q": "Can someone who turns motion off still follow the story?",
+    "short": false
+  },
+  "claude-design-higgsfield-build-premium-ai-websites": {
+    "photo": "scene-03.webp",
+    "section": "Art direction",
+    "title": "Start with the product",
+    "alt": "Asa and LANA choose a color palette around the object the site will sell.",
+    "sub": "From a brief to a working page",
+    "steps": [
+      [
+        "Brief",
+        "Define the customer and one action."
+      ],
+      [
+        "Shoot",
+        "Carry one palette through each asset."
+      ],
+      [
+        "Build",
+        "Match the page to the approved frames."
+      ]
+    ],
+    "person": "Kim",
+    "q": "When the effects stop, is the offer still clear?",
+    "short": false
+  },
+  "five-github-apps-worth-watching-july-29-2026": {
+    "photo": "scene-12.webp",
+    "section": "Open source",
+    "title": "Inside the review",
+    "alt": "Ace reviews software in a working environment before comparing features.",
+    "sub": "A research workspace on trial",
+    "steps": [
+      [
+        "Import",
+        "Bring in one sample project."
+      ],
+      [
+        "Resume",
+        "Reopen the notebook the next day."
+      ],
+      [
+        "Inspect",
+        "Check what the assistant can change."
+      ]
+    ],
+    "person": "Ace",
+    "q": "Could another researcher pick up the project where you left off?",
+    "short": false
+  },
+  "10-chatgpt-power-words-better-answers-better-lenses": {
+    "photo": "scene-28.webp",
+    "section": "Prompt design",
+    "title": "A lens for each question",
+    "alt": "Each lens changes what comes into focus. A prompt can do the same.",
+    "sub": "Try a second reading",
+    "steps": [
+      [
+        "FIRSTPRINCIPLES",
+        "Which assumptions can we drop?"
+      ],
+      [
+        "REDTEAM",
+        "Where could this plan fail?"
+      ],
+      [
+        "ELI10",
+        "How would you explain it to a beginner?"
+      ]
+    ],
+    "person": "LANA",
+    "q": "Which detail would change the answer?",
+    "short": false
+  },
+  "laguna-s2-1-long-horizon-coding-model": {
+    "photo": "scene-13.webp",
+    "section": "Model testing",
+    "title": "What fits in memory?",
+    "alt": "A processor shown in layers illustrates the hardware behind a coding session.",
+    "sub": "The long task test",
+    "steps": [
+      [
+        "Plan",
+        "Pick a change with a clear finish line."
+      ],
+      [
+        "Interrupt",
+        "Save the work and resume later."
+      ],
+      [
+        "Prove",
+        "Run the tests and inspect the diff."
+      ]
+    ],
+    "person": "Dre",
+    "q": "Can the model recover from a failed edit without losing the parts that work?",
+    "short": false
+  },
+  "how-codex-can-direct-an-ai-explainer-video-factory": {
+    "photo": "scene-10.webp",
+    "section": "Video production",
+    "title": "Listen before you animate",
+    "alt": "LANA records narration against the timing of the script.",
+    "sub": "Two places to pause",
+    "steps": [
+      [
+        "Story",
+        "Read the narration aloud against each beat."
+      ],
+      [
+        "Look",
+        "Compare still frames before rendering."
+      ],
+      [
+        "Review",
+        "Watch the export with sound and captions."
+      ]
+    ],
+    "person": "Kim",
+    "q": "If the voice stops here, does the picture finish the thought?",
+    "short": false
+  },
+  "asa-lana-ep5-when-the-story-learns-to-see": {
+    "photo": "scene-08.webp",
+    "section": "Story perception",
+    "title": "Look at the actual frame",
+    "alt": "Asa inspects a projected bridge scene for details the script alone cannot confirm.",
+    "sub": "Three views of one shot",
+    "steps": [
+      [
+        "Intent",
+        "What the director asked for."
+      ],
+      [
+        "Evidence",
+        "What appeared in the render."
+      ],
+      [
+        "Canon",
+        "What the creator accepted."
+      ]
+    ],
+    "person": "Asa",
+    "q": "Which details were in the prompt but never appeared on screen?",
+    "short": false
+  },
+  "asa-lana-ep4-building-the-story-bible-core": {
+    "photo": "scene-07.webp",
+    "section": "Story bible",
+    "title": "Give the world a home",
+    "alt": "A model city rises out of the book Asa and LANA open together.",
+    "sub": "Inside the story bible",
+    "steps": [
+      [
+        "People",
+        "Save the approved character references."
+      ],
+      [
+        "Places",
+        "Connect each scene to a location."
+      ],
+      [
+        "Time",
+        "Track what changed between visits."
+      ]
+    ],
+    "person": "Jasmine",
+    "q": "If a character returns here next season, what must still be in the room?",
+    "short": false
+  },
+  "asa-lana-ep3-asa-must-stay-asa": {
+    "photo": "scene-06.webp",
+    "section": "Identity",
+    "title": "Which face is familiar?",
+    "alt": "A fractured reflection illustrates the risk of a character changing between shots.",
+    "sub": "A continuity check",
+    "steps": [
+      [
+        "Compare",
+        "Put the new frame beside the reference."
+      ],
+      [
+        "Inspect",
+        "Check glasses, hairline and silhouette."
+      ],
+      [
+        "Decide",
+        "Record any approved change."
+      ]
+    ],
+    "person": "Asa",
+    "q": "Would a viewer recognize this character with the sound off?",
+    "short": false
+  },
+  "top-5-github-apps-to-watch-this-week": {
+    "photo": "scene-29.webp",
+    "section": "App reviews",
+    "title": "From a repo to an edit",
+    "alt": "Two editors compare a timeline during a hands-on software review.",
+    "sub": "Three ways to test a tool",
+    "steps": [
+      [
+        "Memory",
+        "Can it resume yesterday’s work?"
+      ],
+      [
+        "Privacy",
+        "Which files stay on the device?"
+      ],
+      [
+        "Export",
+        "Can a teammate open the result?"
+      ]
+    ],
+    "person": "Chuck",
+    "q": "Does the tool still earn a spot after the first week?",
+    "short": false
+  },
+  "asa-lana-ep2-give-the-story-a-memory": {
+    "photo": "scene-05.webp",
+    "section": "Story memory",
+    "title": "How scenes connect",
+    "alt": "Strands of light connect individual film frames into a single timeline.",
+    "sub": "Build a memory tree",
+    "steps": [
+      [
+        "Roots",
+        "Store the rules of the world."
+      ],
+      [
+        "Branches",
+        "Link characters, props and locations."
+      ],
+      [
+        "Leaves",
+        "Attach approved shots to each scene."
+      ]
+    ],
+    "person": "Jasmine",
+    "q": "Where would you look to find the first appearance of a prop?",
+    "short": false
+  },
+  "new-ollama-update-local-ai-moves-from-models-to-real-work": {
+    "photo": "scene-22.webp",
+    "section": "Local AI",
+    "title": "A workbench on your desk",
+    "alt": "A compact desktop computer anchors a local AI workspace.",
+    "sub": "Before the first command",
+    "steps": [
+      [
+        "Model",
+        "Confirm where requests will run."
+      ],
+      [
+        "Scope",
+        "Give the agent one working folder."
+      ],
+      [
+        "Review",
+        "Read proposed changes before saving."
+      ]
+    ],
+    "person": "Dre",
+    "q": "Can you tell which parts of the task need a network connection?",
+    "short": false
+  },
+  "adhd-friendly-ai-put-the-next-action-first": {
+    "photo": "scene-16.webp",
+    "section": "Task design",
+    "title": "One visible next step",
+    "alt": "Torrey points to a single task in a planner.",
+    "sub": "Make the first action concrete",
+    "steps": [
+      [
+        "Open",
+        "Find the document you need."
+      ],
+      [
+        "Write",
+        "Add one sentence about the task."
+      ],
+      [
+        "Pause",
+        "Mark that step complete before continuing."
+      ]
+    ],
+    "person": "Torrey",
+    "q": "Can the reader start before reaching the second paragraph?",
+    "short": false
+  },
+  "lux-agent-usb-your-ai-assistant-anywhere": {
+    "photo": "scene-20.webp",
+    "section": "Portable AI",
+    "title": "What travels with you?",
+    "alt": "A pocket-sized drive sits ready beside a laptop and a travel bag.",
+    "sub": "Rehearse the trip",
+    "steps": [
+      [
+        "Prepare",
+        "Choose the files and tools you need."
+      ],
+      [
+        "Disconnect",
+        "Open a sample task offline."
+      ],
+      [
+        "Return",
+        "Check what needs to sync afterward."
+      ]
+    ],
+    "person": "Wanda",
+    "q": "What will you do if the first computer on site cannot run your setup?",
+    "short": false
+  },
+  "google-gemini-updates-small-business-actually-use": {
+    "photo": "scene-11.webp",
+    "section": "Small business",
+    "title": "One brief, many angles",
+    "alt": "A miniature car on a turntable shows how a single set can support several campaign shots.",
+    "sub": "A month with one workflow",
+    "steps": [
+      [
+        "Week one",
+        "Choose a repeatable task and measure it."
+      ],
+      [
+        "Weeks two and three",
+        "Test drafts with a reviewer."
+      ],
+      [
+        "Week four",
+        "Compare time, corrections and quality."
+      ]
+    ],
+    "person": "Tiffany",
+    "q": "Which part of the campaign still needs the owner’s approval?",
+    "short": false
+  },
+  "dr-dooleys-smart-health-lab-episode-2": {
+    "photo": "scene-17.webp",
+    "section": "Smart Health Lab",
+    "title": "A reading starts a conversation",
+    "alt": "Dr. Dooley and a student examine a watch together in an illustrated lab scene.",
+    "sub": "What a number can tell us",
+    "steps": [
+      [
+        "Notice",
+        "Describe what the watch displays."
+      ],
+      [
+        "Compare",
+        "Ask what changed since last time."
+      ],
+      [
+        "Ask",
+        "Bring questions to a trusted adult or clinician."
+      ]
+    ],
+    "person": "Torrey",
+    "q": "What would you ask a person who knows your health history?",
+    "short": false
+  },
+  "dr-dooleys-smart-health-adventure": {
+    "photo": "scene-18.webp",
+    "section": "Health adventure",
+    "title": "A tiny lab partner",
+    "alt": "A young learner and LANA inspect a seedling beside a classroom robot.",
+    "sub": "A tour of the lab",
+    "steps": [
+      [
+        "Pharmacy",
+        "Who checks the tool’s work?"
+      ],
+      [
+        "Robot",
+        "What makes a reminder helpful?"
+      ],
+      [
+        "Data garden",
+        "What does the pattern show?"
+      ]
+    ],
+    "person": "Torrey",
+    "q": "When a machine gives an answer, who can help you check it?",
+    "short": false
+  },
+  "asa-lana-the-story-remembers-ep1": {
+    "photo": "scene-04.webp",
+    "section": "The first episode",
+    "title": "A seed for the next scene",
+    "alt": "LANA watches a luminous tree grow from a single golden seed.",
+    "sub": "From one shot to a series",
+    "steps": [
+      [
+        "Save",
+        "Keep the frame that started the idea."
+      ],
+      [
+        "Describe",
+        "Write down what must stay familiar."
+      ],
+      [
+        "Continue",
+        "Carry one detail into the next scene."
+      ]
+    ],
+    "person": "LANA",
+    "q": "Which detail would you want the audience to remember tomorrow?",
+    "short": false
+  },
+  "private-ai-business-os": {
+    "photo": "scene-23.webp",
+    "section": "Business operations",
+    "title": "One place for context",
+    "alt": "A glowing folder in a filing drawer illustrates the idea of a private workspace.",
+    "sub": "A working file",
+    "steps": [
+      [
+        "Collect",
+        "Gather the brief and approved examples."
+      ],
+      [
+        "Limit",
+        "Set who can see or edit them."
+      ],
+      [
+        "Repeat",
+        "Save a reusable starting point."
+      ]
+    ],
+    "person": "Carl",
+    "q": "Where is the latest approved version?",
+    "short": true
+  },
+  "the-lana-weekly-turning-ideas-into-a-community-rhythm": {
+    "photo": "scene-25.webp",
+    "section": "The LANA Weekly",
+    "title": "What makes this week’s cut?",
+    "alt": "Asa and LANA select photographs for an issue of the newsletter.",
+    "sub": "An issue readers can use",
+    "steps": [
+      [
+        "Lead",
+        "Answer one question from the community."
+      ],
+      [
+        "Practice",
+        "Give readers a small task to try."
+      ],
+      [
+        "Follow up",
+        "Invite a question for next week."
+      ]
+    ],
+    "person": "LANA",
+    "q": "What can a reader do differently before the next issue arrives?",
+    "short": false
+  },
+  "safe-ai-learning-starts-with-better-questions": {
+    "photo": "scene-19.webp",
+    "section": "AI Kids",
+    "title": "Check it together",
+    "alt": "LANA and a student compare a picture of Saturn with a reference book.",
+    "sub": "Three questions before sharing",
+    "steps": [
+      [
+        "Privacy",
+        "Did I include anything personal?"
+      ],
+      [
+        "Evidence",
+        "Where else can I check the answer?"
+      ],
+      [
+        "Credit",
+        "Who helped me make this?"
+      ]
+    ],
+    "person": "Tonya",
+    "q": "Can you show a friend where the answer came from?",
+    "short": false
+  },
+  "the-first-automation-map-every-small-business-should-draw": {
+    "photo": "scene-14.webp",
+    "section": "Automation",
+    "title": "Find the broken handoff",
+    "alt": "LANA and a team map the path of a task on a glass wall.",
+    "sub": "Follow one customer request",
+    "steps": [
+      [
+        "Arrival",
+        "Where did the message land?"
+      ],
+      [
+        "Owner",
+        "Who is expected to answer?"
+      ],
+      [
+        "Finish",
+        "What proves the customer got a reply?"
+      ]
+    ],
+    "person": "Tyrone",
+    "q": "Where does the work stop when someone takes a day off?",
+    "short": false
+  },
+  "why-offline-ready-ai-still-matters": {
+    "photo": "scene-21.webp",
+    "section": "Offline work",
+    "title": "Beyond the last signal",
+    "alt": "Asa opens a laptop in the Oregon woods to illustrate a field test.",
+    "sub": "A field test before leaving",
+    "steps": [
+      [
+        "Pack",
+        "Save the working files on the device."
+      ],
+      [
+        "Unplug",
+        "Finish a sample task without Wi-Fi."
+      ],
+      [
+        "Reconnect",
+        "Check for competing edits before syncing."
+      ]
+    ],
+    "person": "Wanda",
+    "q": "Can your team finish the next job if the connection drops?",
+    "short": false
+  },
+  "five-ai-video-projects-kids-can-make-this-month": {
+    "photo": "scene-26.webp",
+    "section": "Young filmmakers",
+    "title": "A dinosaur, one frame at a time",
+    "alt": "A young filmmaker photographs a clay dinosaur on a handmade set.",
+    "sub": "A first stop-motion scene",
+    "steps": [
+      [
+        "Frame",
+        "Put the phone on a steady stand."
+      ],
+      [
+        "Move",
+        "Shift the dinosaur a little between shots."
+      ],
+      [
+        "Play",
+        "Watch the sequence and credit your helpers."
+      ]
+    ],
+    "person": "Kim",
+    "q": "Which part did you build yourself, and where did AI help?",
+    "short": false
+  },
+  "success-packs-productized-services": {
+    "photo": "scene-30.webp",
+    "section": "Service design",
+    "title": "The handoff is the product",
+    "alt": "Asa hands a finished project folder to a café owner.",
+    "sub": "Inside a service package",
+    "steps": [
+      [
+        "Problem",
+        "Name the task that keeps coming back."
+      ],
+      [
+        "Process",
+        "Show the steps you handle."
+      ],
+      [
+        "Delivery",
+        "List what the customer takes home."
+      ]
+    ],
+    "person": "Carl",
+    "q": "Could the customer put the result to work the same day?",
+    "short": true
+  },
+  "lux-coder-founder-build-loop": {
+    "photo": "scene-15.webp",
+    "section": "Lux Coder",
+    "title": "One screen at a time",
+    "alt": "Asa reviews a build at his workstation.",
+    "sub": "The first working version",
+    "steps": [
+      [
+        "Start",
+        "Choose one action the user needs."
+      ],
+      [
+        "Build",
+        "Connect the button to a real result."
+      ],
+      [
+        "Test",
+        "Repeat it with a new set of inputs."
+      ]
+    ],
+    "person": "Chuck",
+    "q": "What happens if the user clicks twice?",
+    "short": true
+  },
+  "the-coolest-ai-careers-may-not-have-names-yet": {
+    "photo": "scene-31.webp",
+    "section": "Future careers",
+    "title": "What will you build?",
+    "alt": "A young designer adjusts a robotic arm in a fabrication studio.",
+    "sub": "Skills that travel",
+    "steps": [
+      [
+        "Create",
+        "Sketch a solution to a real problem."
+      ],
+      [
+        "Judge",
+        "Test what the system got wrong."
+      ],
+      [
+        "Explain",
+        "Show someone how you improved it."
+      ]
+    ],
+    "person": "Tonya",
+    "q": "Which two things you love doing could belong in the same job?",
+    "short": false
+  },
+  "community-first-ai-company": {
+    "photo": "scene-27.webp",
+    "section": "Community",
+    "title": "A room for questions",
+    "alt": "LANA takes questions at a community workshop.",
+    "sub": "One workshop at a time",
+    "steps": [
+      [
+        "Listen",
+        "Start with a question people already ask."
+      ],
+      [
+        "Teach",
+        "Work through one example together."
+      ],
+      [
+        "Return",
+        "Give people a place to share their results."
+      ]
+    ],
+    "person": "LANA",
+    "q": "What did the last group ask for that the next group should learn?",
+    "short": true
+  },
+  "how-local-ai-models-help-small-businesses-create-content-without-anoth": {
+    "photo": "scene-24.webp",
+    "section": "Local content",
+    "title": "A shop becomes a studio",
+    "alt": "A shop owner photographs her plants for a new post.",
+    "sub": "From the shelf to a draft",
+    "steps": [
+      [
+        "Capture",
+        "Start with a product you know."
+      ],
+      [
+        "Draft",
+        "Give the local model your own notes."
+      ],
+      [
+        "Check",
+        "Confirm every detail before sharing."
+      ]
+    ],
+    "person": "Tiffany",
+    "q": "Would a customer recognize your business from the first line?",
+    "short": true
+  }
+}

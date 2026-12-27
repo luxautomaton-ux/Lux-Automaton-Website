@@ -1,0 +1,45 @@
+/* Lux News, archive edition. Text stays live at every reading width. */
+article figure.lf-art{
+  container-type:inline-size;display:block;box-sizing:border-box;width:100%;max-width:100%;
+  padding:0;margin:clamp(26px,5vw,46px) 0;overflow:hidden;isolation:isolate;
+  border:0;border-radius:12px;text-align:left;background:#090e1c;color:#fcfbf8;
+  font:normal 400 16px/1.45 Montserrat,Inter,system-ui,sans-serif;
+  letter-spacing:normal;--a:#7af1e3;--muted:#bac8de;--hair:#ffffff35
+}
+article .lf-art *{box-sizing:border-box}
+article .lf-art img{display:block;max-width:100%;margin:0;border:0;border-radius:0;box-shadow:none}
+article .lf-art figcaption{display:block;padding:4.3cqw 5.2cqw 4.6cqw;margin:0;text-align:left;font:inherit;color:inherit;background:transparent}
+article .lf-art .lf-line{
+  display:flex;align-items:center;gap:2cqw;color:inherit;letter-spacing:.06em;font:500 clamp(10px,2cqw,14px)/1.25 ui-monospace,monospace;text-transform:uppercase;
+  border-bottom:1px solid var(--hair);padding-bottom:2cqw
+}
+article .lf-art .lf-line>img{height:1.55em;width:1.48em;object-fit:contain;flex:none}
+article .lf-art .lf-line>span:first-of-type{font:500 1.15em/1 Arial,sans-serif;letter-spacing:-.035em;white-space:nowrap}
+article .lf-art .lf-line>span:nth-of-type(2){border-left:1px solid var(--hair);padding-left:2.3cqw;color:var(--a);overflow-wrap:anywhere}
+article .lf-art .lf-line>span:last-child{margin-left:auto;color:var(--muted)}
+article .lf-art .lf-title{margin:3.4cqw 0 0;font-size:clamp(23px,5.9cqw,46px);font-weight:800;line-height:1.07;letter-spacing:-.049em;text-wrap:balance}
+article .lf-art .lf-desc{font:500 clamp(11px,1.85cqw,14px)/1.35 ui-monospace,monospace;margin-top:2.5cqw;color:var(--muted)}
+article .lf-opener>img{width:100%;height:auto;border-bottom:3px solid var(--a)}
+article figure.lf-guide{background:#f5f2eb;color:#0b1022;--hair:#17254240;--muted:#414c64;--a:#5639b7;padding:0}
+article .lf-guide>.lf-line{margin:5cqw 5.2cqw 0}
+article .lf-guide>.lf-title{margin:3cqw 5.2cqw 3.6cqw}
+article .lf-guide>.lf-steps{margin:0 5.2cqw 4cqw}
+article .lf-steps>div{display:grid;grid-template-columns:auto 1fr;gap:3cqw;border-top:1px solid var(--hair);padding:2.4cqw 0;color:#303547;font-size:clamp(15px,2.85cqw,21px);line-height:1.38}
+article .lf-steps>div>span{font-family:ui-monospace,monospace;color:var(--a)}
+article .lf-steps b{display:block;color:#070c1d;letter-spacing:-.028em;font-size:1.1em}
+article .lf-guide>img{width:100%;height:auto}
+article figure.lf-question{display:grid;grid-template-columns:33% minmax(0,1fr);--a:#bdadff}
+article .lf-question>img{width:100%;height:100%;object-fit:cover;object-position:center;min-height:0}
+article .lf-question>figcaption{align-self:center;padding:4.5cqw}
+article .lf-question .lf-question-text{margin-top:3cqw;font:italic 500 clamp(22px,4.8cqw,40px)/1.13 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+article .lf-question .lf-desc{color:var(--a)}
+@container (max-width:530px){
+  article .lf-question>img{position:absolute;right:5cqw;top:4cqw;width:14cqw;height:14cqw;border-radius:50%}
+  article .lf-question>figcaption{grid-column:1/-1}
+  article .lf-question .lf-line{margin-right:18cqw;min-height:14cqw}
+  article .lf-question .lf-question-text{margin-top:5cqw}
+}
+article figure.lf-question{position:relative}
+article .lf-device>img{display:block;width:100%;height:auto;border-bottom:3px solid #bdadff}
+article .lf-device .lf-question-text{margin-top:3cqw;font:italic 500 clamp(22px,4.8cqw,40px)/1.13 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+article .lf-device .lf-desc{color:#bdadff}

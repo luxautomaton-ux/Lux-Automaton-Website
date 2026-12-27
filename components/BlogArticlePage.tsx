@@ -1,3 +1,5 @@
+import { illustratedBody } from "./ArchiveFigures";
+import "./archive-figures.css";
 import Image from "next/image";
 import Link from "next/link";
 import type { BlogArticle } from "@/lib/luxContent";
@@ -113,7 +115,7 @@ export default function BlogArticlePage({ article }: { article: BlogArticle }) {
               <a href={prefixPath(article.plannerUrl)} target="_blank" rel="noreferrer">Open the free guide →</a>
             </div>
           )}
-          {article.body.map((paragraph, index) => art && index === 0 && paragraph === "# " + article.title ? null : <ArticleParagraph key={`${article.slug}-${index}`} paragraph={paragraph} index={index} />)}
+          {illustratedBody(article.slug, article.body, (paragraph, index) => art && index === 0 && paragraph === "# " + article.title ? null : <ArticleParagraph key={`${article.slug}-${index}`} paragraph={paragraph} index={index} />)}
         </article>
       </section>
     </main>

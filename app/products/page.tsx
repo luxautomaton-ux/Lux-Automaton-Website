@@ -9,7 +9,7 @@ import { seoCanonical } from "@/lib/seoCanonical";
 export const metadata: Metadata = {
   alternates: { canonical: seoCanonical("products") },
   title: "Products — Lux Automaton",
-  description: "Explore Lux Workstations, LANA Live for Mac, Lux Commander for Mac and Windows, the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
+  description: "Explore Lux Business Shield, Lux Workstations, LANA Live for Mac, Lux Commander for Mac and Windows, the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
 };
 
 const catalog = [
@@ -36,6 +36,14 @@ const catalog = [
     image: "/images/product-exact/lux-workstations-box.webp",
     href: "#workstations-overview",
     tags: ["AI agents", "Browser", "Offline demo"],
+  },
+  {
+    name: "Lux Business Shield",
+    line: "Know what needs your attention.",
+    copy: "Review your website, ask LANA about a finding and share a clear action plan with your team.",
+    image: "/images/product-exact/lux-business-shield-box.webp",
+    href: "#business-shield-overview",
+    tags: ["Security", "Reports", "LANA"],
   },
   {
     name: "Lux Agent Desktop",
@@ -188,6 +196,27 @@ export default function ProductsPage() {
               <a href="https://lux-workstations.luxautomaton.workers.dev/" target="_top"><Monitor size={17} aria-hidden="true" /> Explore Workstations</a>{" "}
               <a href="https://lux-workstations.luxautomaton.workers.dev/download" target="_top">Get the offline demo</a>
               <small>The demo simulates computer use. It does not provision a cloud computer or connect a live agent.</small>
+            </div>
+          </section>
+          <section className={styles.spotlight} id="business-shield-overview" aria-labelledby="business-shield-title">
+            <div className={styles.photo} style={{ background: "#080b10" }}>
+              <Image src={prefixPath("/images/product-exact/lux-business-shield-dashboard.webp")} width={1600} height={1000}
+                alt="LANA Chat beside a 3D diagram of a laptop, website, cloud and agent guard" style={{ objectFit: "contain", objectPosition: "center" }} unoptimized />
+            </div>
+            <div className={styles.copy} style={{ minWidth: 0 }}>
+              <span style={{ color: "#ffdc66" }}>SECURITY FOR SMALL BUSINESSES</span>
+              <h2 id="business-shield-title" style={{ fontSize: "clamp(28px, 3.5vw, 50px)" }}>Lux Business <em style={{ color: "#ffdc66" }}>Shield</em></h2>
+              <p>When a website check raises a question, LANA explains what a customer might notice and who can help you fix it.</p>
+              <ul>
+                <li><strong>Start with a report.</strong> Open the sample or review a public page you manage. Save a five-page PDF for your team.</li>
+                <li><strong>Ask LANA.</strong> Find out why a result matters, who should act and how to check the change afterward.</li>
+                <li><strong>Follow live activity.</strong> Switch between a world map and a 3D globe to see recent scans and malware deliveries recorded by public sensors.</li>
+              </ul>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                <a href="https://lux-business-shield.luxautomaton.workers.dev/" target="_top"><ShieldCheck size={17} aria-hidden="true" /> Explore Shield</a>
+                <a href="https://lux-business-shield.luxautomaton.workers.dev/download" target="_top">Download the demo</a>
+              </div>
+              <small>Public reports can lag by several minutes. Use your own alerts to check whether an event affected your business.</small>
             </div>
           </section>
           <section className={styles.spotlight} id="lana-live-overview" style={{ marginTop: 32 }} aria-labelledby="lana-title">

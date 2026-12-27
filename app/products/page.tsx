@@ -1,14 +1,15 @@
+import styles from "./lana.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Database, Monitor, ShieldCheck, Usb, Workflow } from "lucide-react";
+import { LockKeyhole, Database, Monitor, ShieldCheck, Usb, Workflow } from "lucide-react";
 import { prefixPath } from "@/lib/prefix";
 import { seoCanonical } from "@/lib/seoCanonical";
 
 export const metadata: Metadata = {
   alternates: { canonical: seoCanonical("products") },
   title: "Products — Lux Automaton",
-  description: "Explore the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
+  description: "Explore LANA Live for Mac, the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
 };
 
 const catalog = [
@@ -126,6 +127,25 @@ export default function ProductsPage() {
               <span className={index===0?"active":""} key={label}>{label}</span>
             )}
           </div>
+
+          <section className={styles.spotlight} id="lana-live" aria-labelledby="lana-title">
+            <div className={styles.photo}>
+              <Image src={prefixPath("/images/product-exact/lana-live.webp")} width={1672} height={941}
+                alt="LANA at the microphone in the Lux Automaton studio" unoptimized />
+            </div>
+            <div className={styles.copy}>
+              <span>MAC PREVIEW · INTEL &amp; APPLE SILICON</span>
+              <h2 id="lana-title">LANA <em>Live</em></h2>
+              <p>Your personal assistant in the Mac menu bar. Type a request or say “Open Lux News” to read headlines in the Preview window without leaving your work.</p>
+              <ul>
+                <li><strong>Plan your day.</strong> Write down a priority, start a 25-minute focus timer or preview a text file.</li>
+                <li><strong>Check before you go.</strong> Open local forecasts, traffic cameras and maps. Catch up on sports and Lux News.</li>
+                <li><strong>Chat on your Mac.</strong> The scanner checks memory, storage and chip type. Terminal suggests a model and asks before installing Ollama or downloading the model.</li>
+              </ul>
+              <a href="https://lana-live.pages.dev/access"><LockKeyhole size={17} aria-hidden="true" /> Access LANA Live</a>
+              <small>Password required · Optional local chat needs macOS 14 or later. News, weather and maps use the internet.</small>
+            </div>
+          </section>
 
           <div className="lux26-catalog-grid">
             {catalog.map((item)=>(

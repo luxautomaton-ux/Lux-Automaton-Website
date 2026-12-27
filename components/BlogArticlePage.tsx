@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import WebsiteBanner from "@/components/WebsiteBanner";
 import { illustratedBody } from "./ArchiveFigures";
 import "./archive-figures.css";
 import Image from "next/image";
@@ -57,6 +59,14 @@ function ArticleParagraph({ paragraph, index }: { paragraph: string; index: numb
 
 export default function BlogArticlePage({ article }: { article: BlogArticle }) {
   const art = archiveArt(article.slug);
+  // Keep the end slot on every story. Add a second placement only where
+  // there is enough prose between ads, away from the archive illustrations.
+  const prose = article.body.map((text, index) => ({text:text.trim(), index}))
+    .filter(({text}) => text && !/^(?:#|>|<|!\[|[-*] |\d+\.)/.test(text));
+  const cut = Math.floor(prose.length * 0.36);
+  const mid = cut >= 2 &&
+    prose.slice(cut).map(row=>row.text).join(" ").split(/\s+/).length >= 140
+    ? prose[cut].index : -1;
   const deck = article.deck.replace(/^# +/, "").trim();
   return (
     <main className="blog-detail-world">
@@ -115,7 +125,14 @@ export default function BlogArticlePage({ article }: { article: BlogArticle }) {
               <a href={prefixPath(article.plannerUrl)} target="_blank" rel="noreferrer">Open the free guide →</a>
             </div>
           )}
-          {illustratedBody(article.slug, article.body, (paragraph, index) => art && index === 0 && paragraph === "# " + article.title ? null : <ArticleParagraph key={`${article.slug}-${index}`} paragraph={paragraph} index={index} />)}
+          {illustratedBody(article.slug, article.body, (paragraph, index) => {
+            if (art && index === 0 && paragraph === "# " + article.title) return null;
+            return <Fragment key={article.slug + "-" + index}>
+              {index === mid && <WebsiteBanner placement="site-article" slug={article.slug} />}
+              <ArticleParagraph paragraph={paragraph} index={index} />
+            </Fragment>;
+          })}
+          <WebsiteBanner placement="site-end" slug={article.slug} />
         </article>
       </section>
     </main>

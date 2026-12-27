@@ -1,3 +1,4 @@
+import WebsiteBanner from "@/components/WebsiteBanner";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { seoCanonical } from "@/lib/seoCanonical";
@@ -233,6 +234,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <WebsiteBanner placement="site-home" />
 
       <section className="lux26-home-cta">
         <video

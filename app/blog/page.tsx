@@ -1,5 +1,6 @@
 "use client";
 
+import WebsiteBanner from "@/components/WebsiteBanner";
 import {useEffect, useRef, useState} from "react";
 import Link from "next/link";
 import {getPublishedArticles} from "@/lib/luxContent";
@@ -116,6 +117,7 @@ export default function Blog(){
      {offline&&<p>Browse the article archive below.</p>}
     </aside>
    </div>
+   <WebsiteBanner placement="site-blog" />
    <section className="lxOriginals">
     <video ref={preview} muted loop playsInline preload="none" poster={news+"shark-bytes-ep3.jpg"} src={prefixPath("/videos/lux-originals-loop-9.mp4")} aria-hidden="true" onPlaying={()=>setMoving(true)} onPause={()=>setMoving(false)} />
     <div><span className="lxBadge">Now streaming</span><h2>Lux Originals</h2><p>Watch the latest episodes of Brother in AI, The Hood Nurse, Shark Bytes and more.</p></div>

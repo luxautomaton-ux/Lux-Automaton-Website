@@ -9,7 +9,7 @@ import { seoCanonical } from "@/lib/seoCanonical";
 export const metadata: Metadata = {
   alternates: { canonical: seoCanonical("products") },
   title: "Products — Lux Automaton",
-  description: "Explore Lux Business Shield, Lux Workstations, LANA Live for Mac, Lux Commander for Mac and Windows, the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
+  description: "Explore Lux Business Shield, Lux Workstations, LANA Live for Mac, Lux Mail, Lux Commander for Mac and Windows, the Lux Agent workspace, portable USB companion, packs, automation, verification, training, and connected Lux systems.",
 };
 
 const catalog = [
@@ -20,6 +20,14 @@ const catalog = [
     image: "/images/product-exact/lana-live-box.webp",
     href: "#lana-live-overview",
     tags: ["Voice", "Maps", "Local AI"],
+  },
+  {
+    name: "Lux Mail",
+    line: "Every inbox. One command.",
+    copy: "Explore the intelligent email workspace for organizing messages, preparing AI-assisted drafts, and tracking follow-ups.",
+    image: "/images/product-exact/lux-mail-box.webp",
+    href: "https://lux-mail-customer.pages.dev/",
+    tags: ["Inbox", "AI Drafts", "Follow-Up"],
   },
   {
     name: "Lux Commander",
@@ -163,7 +171,7 @@ export default function ProductsPage() {
 
           <div className="lux26-catalog-grid" id="lana-live" style={{ scrollMarginTop: 110 }}>
             {catalog.map((item)=>(
-              <Link href={item.href} className="lux26-catalog-card" id={item.name === "LANA Live" ? undefined : item.name.toLowerCase().replaceAll(" ", "-")} key={item.name}>
+              <Link href={item.href} className="lux26-catalog-card" id={item.name === "LANA Live" ? undefined : item.name.toLowerCase().replaceAll(" ", "-")} key={item.name} target={item.name === "Lux Mail" ? "_top" : undefined}>
                 <div className="lux26-catalog-media" style={{ display: "block" }}>
                   <Image src={prefixPath(item.image)} alt={item.name + " product package"} width={900} height={1100} style={{ width: "100%", height: "100%", objectFit: "contain" }} unoptimized />
                 </div>
@@ -171,7 +179,7 @@ export default function ProductsPage() {
                 <strong>{item.line}</strong>
                 <p>{item.copy}</p>
                 <div className="lux26-tag-row">{item.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-                <b>{item.name === "Lux WarmConnect" ? "Ask about WarmConnect" : item.name === "Memory Packs" ? "Explore Lux Agent" : "Learn More"} →</b>
+                <b>{item.name === "Lux Mail" ? "Visit Lux Mail" : item.name === "Lux WarmConnect" ? "Ask about WarmConnect" : item.name === "Memory Packs" ? "Explore Lux Agent" : "Learn More"} →</b>
               </Link>
             ))}
           </div>
@@ -235,6 +243,24 @@ export default function ProductsPage() {
               </ul>
               <a href="https://lana-live.pages.dev/access"><LockKeyhole size={17} aria-hidden="true" /> Access LANA Live</a>
               <small>Password required · Optional local chat needs macOS 14 or later. News, weather and maps use the internet.</small>
+            </div>
+          </section>
+          <section className={styles.spotlight} id="lux-mail-overview" aria-labelledby="lux-mail-title">
+            <div className={styles.photo} style={{ background: "#080b18" }}>
+              <Image src={prefixPath("/images/product-exact/lux-mail-preview.jpg")} width={1200} height={630}
+                alt="LANA introduces Lux Mail with the neon mail icon and the headline Every inbox. One command." unoptimized />
+            </div>
+            <div className={styles.copy}>
+              <span>WEB PREVIEW</span>
+              <h2 id="lux-mail-title">Lux <em>Mail</em></h2>
+              <p>Every inbox. One command. Explore an intelligent email workspace built around clearer communication and owner control.</p>
+              <ul>
+                <li><strong>Organize your inbox.</strong> Explore a unified view of messages.</li>
+                <li><strong>Prepare replies.</strong> See how AI-assisted drafts can support your daily communication.</li>
+                <li><strong>Track follow-ups.</strong> Discover tools for staying on top of conversations.</li>
+              </ul>
+              <a href="https://lux-mail-customer.pages.dev/" target="_top">Visit Lux Mail</a>
+              <small>Customer website preview · Live mailbox connection and account onboarding are not yet available.</small>
             </div>
           </section>
           <section className={styles.spotlight} id="lux-commander" aria-labelledby="commander-title">
